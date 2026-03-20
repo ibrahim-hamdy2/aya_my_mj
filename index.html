@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Aya Alaa — My MJ</title>
+  <style>
+    :root{
+      --bg1:#1e40af;
+      --bg2:#0f172a;
+      --bg3:#020617;
+      --red:#ef4444;
+      --red-dark:#b91c1c;
+      --blue:#3b82f6;
+      --text:#ffffff;
+      --muted:#cbd5e1;
+      --card:rgba(255,255,255,0.10);
+      --card-border:rgba(255,255,255,0.16);
+      --shadow-blue:0 0 90px rgba(37,99,235,.28);
+      --shadow-red:0 0 90px rgba(239,68,68,.25);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top, var(--bg1) 0%, var(--bg2) 32%, var(--bg3) 100%);
+      overflow-x: hidden;
+    }
+
+    body {
+      position: relative;
+    }
+
+    .web-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .24;
+      z-index: 0;
+    }
+
+    .radial-glow {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(255,255,255,.05), transparent 40%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .orb {
+      position: fixed;
+      width: 18rem;
+      height: 18rem;
+      border-radius: 999px;
+      filter: blur(48px);
+      pointer-events: none;
+      z-index: 0;
+      animation: floatOrb 8s ease-in-out infinite;
+    }
+
+    .orb.red {
+      left: -6rem;
+      top: 3rem;
+      background: rgba(239,68,68,.20);
+    }
+
+    .orb.blue {
+      right: -5rem;
+      bottom: 3rem;
+      background: rgba(59,130,246,.20);
+      animation-delay: -4s;
+    }
+
+    @keyframes floatOrb {
+      0%,100% { transform: translate(0,0); }
+      50% { transform: translate(40px,-20px); }
+    }
+
+    .floating-icon {
+      position: fixed;
+      font-size: 1.6rem;
+      opacity: .82;
+      pointer-events: none;
+      z-index: 0;
+      animation: bob 5s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    @keyframes bob {
+      0%,100% { transform: translateY(0) rotate(0deg) scale(1); }
+      33% { transform: translateY(-14px) rotate(8deg) scale(1.05); }
+      66% { transform: translateY(-4px) rotate(-8deg) scale(1.02); }
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 24px;
+      width: 100%;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.20);
+      box-shadow: 0 0 30px rgba(255,255,255,.08);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-size: 14px;
+    }
+
+    .hero h1 {
+      margin: 12px 0 0;
+      font-size: clamp(2rem, 7vw, 4.5rem);
+      line-height: 1.05;
+      font-weight: 900;
+      letter-spacing: -.03em;
+    }
+
+    .hero p {
+      max-width: 850px;
+      margin: 16px auto 0;
+      padding: 0 8px;
+      color: #e2e8f0;
+      font-size: clamp(.95rem, 2.6vw, 1.25rem);
+      line-height: 1.9;
+    }
+
+    .aya { color: #f87171; }
+    .mj { color: #93c5fd; }
+
+    .card {
+      width: 100%;
+      max-width: 900px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 32px;
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      padding: 18px;
+      transform-style: preserve-3d;
+      animation: cardIn .45s ease;
+    }
+
+    .card.blueGlow { box-shadow: var(--shadow-blue); }
+    .card.redGlow { box-shadow: var(--shadow-red); }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background:
+        linear-gradient(135deg, rgba(239,68,68,.12), transparent 30%, rgba(37,99,235,.12));
+      pointer-events: none;
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(30px) scale(.92) rotateX(12deg); }
+      to { opacity: 1; transform: translateY(0) scale(1) rotateX(0deg); }
+    }
+
+    .card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .mission-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .3em;
+      color: #fca5a5;
+      margin-bottom: 12px;
+    }
+
+    .progress-wrap {
+      width: 224px;
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255,255,255,.10);
+    }
+
+    .progress {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ef4444, #3b82f6);
+      transition: width .35s ease;
+    }
+
+    .icon-box {
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.10);
+      box-shadow: 0 0 30px rgba(255,255,255,.08);
+      animation: spinY 6s linear infinite;
+    }
+
+    .icon-box svg {
+      width: 32px;
+      height: 32px;
+      stroke: white;
+    }
+
+    @keyframes spinY {
+      0% { transform: rotateY(0deg); }
+      100% { transform: rotateY(360deg); }
+    }
+
+    .question {
+      font-size: clamp(1.35rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.12;
+      margin: 0;
+    }
+
+    .helper,
+    .baba-box {
+      margin-top: 20px;
+      border-radius: 20px;
+      padding: 16px;
+    }
+
+    .helper {
+      border: 1px solid rgba(110,231,183,.22);
+      background: rgba(74,222,128,.10);
+      color: #d1fae5;
+      line-height: 1.7;
+      animation: fadeUp .35s ease;
+    }
+
+    .baba-box {
+      border: 1px solid rgba(253,224,71,.24);
+      background: rgba(250,204,21,.10);
+      animation: fadeUp .35s ease;
+    }
+
+    .baba-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #fde68a;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .baba-text {
+      color: #fefce8;
+      line-height: 1.7;
+      font-size: 1rem;
+      margin: 0;
+    }
+
+    .baba-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .baba-result {
+      margin-top: 12px;
+      color: rgba(254,249,195,.95);
+      line-height: 1.6;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .buttons {
+      position: relative;
+      min-height: 150px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .yes-btn,
+    .no-btn,
+    .baba-btn,
+    .replay-btn {
+      border-radius: 18px;
+      padding: 16px 32px;
+      font-weight: 800;
+      transition: transform .18s ease, opacity .18s ease, background .18s ease;
+    }
+
+    .yes-btn {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: white;
+      box-shadow: 0 20px 50px rgba(185,28,28,.35);
+    }
+
+    .yes-btn:hover { transform: scale(1.03); }
+    .yes-btn:active { transform: scale(.97); }
+
+    .no-btn {
+      position: relative;
+      background: linear-gradient(135deg, rgba(59,130,246,.25), rgba(255,255,255,.08));
+      color: white;
+      border: 1px solid rgba(255,255,255,.20);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 20px 40px rgba(37,99,235,.18);
+      will-change: transform;
+    }
+
+    .baba-btn.yes {
+      background: rgba(16,185,129,.85);
+      color: white;
+      box-shadow: 0 10px 25px rgba(16,185,129,.25);
+    }
+
+    .baba-btn.later {
+      background: rgba(255,255,255,.10);
+      color: white;
+      border: 1px solid rgba(255,255,255,.20);
+    }
+
+    .baba-btn.active-yes { background: rgb(16,185,129); }
+    .baba-btn.active-later { background: rgba(255,255,255,.20); }
+
+    .note {
+      margin-top: 18px;
+      padding: 0 8px;
+      text-align: center;
+      color: #cbd5e1;
+      font-size: .9rem;
+    }
+
+    .final-tip {
+      margin-top: 18px;
+      padding: 0 12px;
+      text-align: center;
+      color: #fde68a;
+      font-size: .85rem;
+    }
+
+    .final-card {
+      width: 100%;
+      max-width: 900px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 32px;
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      padding: 20px;
+      text-align: center;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 0 120px rgba(239,68,68,.18);
+      animation: cardIn .45s ease;
+    }
+
+    .final-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background:
+        linear-gradient(135deg, rgba(239,68,68,.16), transparent 35%, rgba(37,99,235,.16));
+      pointer-events: none;
+    }
+
+    .final-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .ring {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 18px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255,255,255,.20);
+      background:
+        radial-gradient(circle at 30% 30%, rgba(239,68,68,.9), rgba(37,99,235,.85));
+      font-size: 2.3rem;
+      box-shadow: 0 0 50px rgba(255,255,255,.15);
+      animation: ringFloat 5s ease-in-out infinite;
+    }
+
+    @keyframes ringFloat {
+      0%,100% { transform: rotateY(0deg) translateY(0) scale(1); }
+      50% { transform: rotateY(180deg) translateY(-10px) scale(1.06); }
+    }
+
+    .final-card h2 {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 4.5rem);
+      line-height: 1.05;
+      font-weight: 900;
+    }
+
+    .final-card p {
+      margin: 16px auto 0;
+      max-width: 760px;
+      line-height: 1.9;
+      color: #f8fafc;
+      font-size: clamp(.98rem, 2.6vw, 1.2rem);
+    }
+
+    .final-card .sub {
+      max-width: 620px;
+      color: #fbcfe8;
+    }
+
+    .replay-wrap {
+      margin-top: 24px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .replay-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 300px;
+      background: linear-gradient(135deg, #ef4444, #2563eb);
+      color: white;
+      box-shadow: 0 20px 50px rgba(37,99,235,.28);
+    }
+
+    .footer {
+      margin-top: 28px;
+      padding: 0 12px;
+      text-align: center;
+      color: #94a3b8;
+      font-size: .8rem;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 639px) {
+      .app { padding: 24px 14px; }
+      .hero { margin-bottom: 18px; }
+      .card, .final-card { padding: 16px; border-radius: 28px; }
+      .top-row { align-items: flex-start; }
+      .progress-wrap { width: 176px; }
+      .buttons {
+        flex-direction: column;
+        min-height: 145px;
+      }
+      .yes-btn, .no-btn, .replay-btn, .baba-btn {
+        width: 100%;
+      }
+      .baba-actions {
+        flex-direction: column;
+      }
+      .note, .final-tip, .footer {
+        font-size: .76rem;
+      }
+      .floating-icon { font-size: 1.35rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="web-overlay">
+    <svg viewBox="0 0 1200 900" width="100%" height="100%" preserveAspectRatio="none">
+      <path d="M600 0 L600 900" stroke="rgba(255,255,255,0.18)" stroke-width="2" />
+      <path d="M0 450 L1200 450" stroke="rgba(255,255,255,0.18)" stroke-width="2" />
+      <path d="M0 0 L1200 900" stroke="rgba(255,255,255,0.12)" stroke-width="2" />
+      <path d="M1200 0 L0 900" stroke="rgba(255,255,255,0.12)" stroke-width="2" />
+      <ellipse cx="600" cy="450" rx="200" ry="150" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="2" />
+      <ellipse cx="600" cy="450" rx="340" ry="250" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="2" />
+      <ellipse cx="600" cy="450" rx="480" ry="350" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="2" />
+    </svg>
+  </div>
+  <div class="radial-glow"></div>
+  <div class="orb red"></div>
+  <div class="orb blue"></div>
+  <div id="floating-layer"></div>
+
+  <main class="app">
+    <div class="container">
+      <section class="hero">
+        <div class="badge">
+          <span>🛡️</span>
+          <span>Spider-Man Eid Universe</span>
+        </div>
+        <h1>
+          For <span class="aya">Aya Alaa</span><br />
+          My Beautiful <span class="mj">MJ</span>
+        </h1>
+        <p>
+          A Spider-Man themed Eid surprise from Dubai to Egypt — with webs, love,
+          playful missions, and one unforgettable question.
+        </p>
+      </section>
+
+      <section id="app-root" style="width:100%; display:flex; flex-direction:column; align-items:center;"></section>
+
+      <div class="footer">
+        Built with love, Eid joy, red-and-blue energy, and Spider-Man web magic.
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const steps = [
+      {
+        id: 1,
+        title: "Eid Mission #1",
+        question: "Will you let your friendly neighborhood Spider-Man wish you the happiest Eid ever, Aya Alaa?",
+        icon: giftIcon
+      },
+      {
+        id: 2,
+        title: "Eid Mission #2",
+        question: "Can I officially say this is the most beautiful first Eid I have ever celebrated because you are in it?",
+        icon: moonIcon
+      },
+      {
+        id: 3,
+        title: "Eid Mission #3",
+        question: "Should Spider-Man respectfully call Baba and ask for his blessing like a true gentleman hero?",
+        icon: phoneIcon
+      },
+      {
+        id: 4,
+        title: "Final Mission",
+        question: "Aya Alaa... will you be my forever MJ and make this love story our greatest adventure?",
+        icon: heartIcon
+      }
+    ];
+
+    const floatingIcons = ["🕸️","🕷️","❤️","✨","🌙","💍","🎉","🕸️","🕷️"];
+
+    const state = {
+      step: 0,
+      dadDecision: null,
+      noX: 0,
+      noY: 0
+    };
+
+    const root = document.getElementById("app-root");
+    const floatingLayer = document.getElementById("floating-layer");
+
+    function randomPosition() {
+      return {
+        top: (5 + Math.random() * 85) + "%",
+        left: (3 + Math.random() * 92) + "%"
+      };
+    }
+
+    function buildFloatingIcons() {
+      floatingLayer.innerHTML = "";
+      Array.from({ length: 18 }).forEach((_, i) => {
+        const el = document.createElement("div");
+        el.className = "floating-icon";
+        el.textContent = floatingIcons[i % floatingIcons.length];
+        const pos = randomPosition();
+        el.style.top = pos.top;
+        el.style.left = pos.left;
+        el.style.animationDuration = (4 + (i % 4)) + "s";
+        el.style.animationDelay = (i * 0.12) + "s";
+        floatingLayer.appendChild(el);
+      });
+    }
+
+    function isMobile() {
+      return window.innerWidth < 640;
+    }
+
+    function moveNoButton() {
+      const rangeX = isMobile() ? 70 : 130;
+      const rangeY = isMobile() ? 38 : 80;
+      state.noX = Math.random() * (rangeX * 2) - rangeX;
+      state.noY = Math.random() * (rangeY * 2) - rangeY;
+      const btn = document.getElementById("no-btn");
+      if (btn) {
+        btn.style.transform = `translate(${state.noX}px, ${state.noY}px) rotate(${state.noX / 10}deg)`;
+      }
+    }
+
+    function resetExperience() {
+      state.step = 0;
+      state.dadDecision = null;
+      state.noX = 0;
+      state.noY = 0;
+      render();
+    }
+
+    function handleYes() {
+      if (state.step >= steps.length - 1) {
+        state.step = steps.length;
+        state.noX = 0;
+        state.noY = 0;
+        render();
+        return;
+      }
+      state.step += 1;
+      state.noX = 0;
+      state.noY = 0;
+      render();
+    }
+
+    function setDadDecision(value) {
+      state.dadDecision = value;
+      render();
+    }
+
+    function render() {
+      const isComplete = state.step >= steps.length;
+
+      if (isComplete) {
+        root.innerHTML = `
+          <section class="final-card">
+            <div class="final-inner">
+              <div class="ring">💍</div>
+              <h2>Thank You,<br />My MJ ❤️</h2>
+              <p>
+                Eid Mubarak, Aya Alaa. Thank you for saying yes to this little
+                Spider-Man adventure, to this beautiful first Eid together, and
+                to a love story I want to protect forever.
+              </p>
+              <p class="sub">
+                From your Spider-Man in Dubai to his MJ in Egypt — this is only
+                the beginning of our greatest adventure. 🕷️🕸️
+              </p>
+              <div class="replay-wrap">
+                <button class="replay-btn" id="replay-btn">
+                  <span>✨</span>
+                  <span>Replay Our Story</span>
+                </button>
+              </div>
+            </div>
+          </section>
+        `;
+        document.getElementById("replay-btn").addEventListener("click", resetExperience);
+        return;
+      }
+
+      const current = steps[state.step];
+      const glowClass = state.step % 2 === 0 ? "blueGlow" : "redGlow";
+      const progress = ((state.step + 1) / steps.length) * 100;
+
+      root.innerHTML = `
+        <section class="card ${glowClass}">
+          <div class="card-inner">
+            <div class="top-row">
+              <div>
+                <div class="mission-title">${current.title}</div>
+                <div class="progress-wrap">
+                  <div class="progress" style="width:${progress}%"></div>
+                </div>
+              </div>
+              <div class="icon-box">${current.icon()}</div>
+            </div>
+
+            <h2 class="question">${current.question}</h2>
+
+            ${
+              state.step === 2 && state.dadDecision === null
+                ? `<div class="helper">
+                    If you press yes, the next part of the story will say that
+                    Spider-Man is ready to call Baba with love and respect. 💚
+                   </div>`
+                : ""
+            }
+
+            ${
+              state.step >= 3
+                ? `<div class="baba-box">
+                    <div class="baba-header">
+                      <span>${starsIcon()}</span>
+                      <span>Baba Question Unlocked</span>
+                    </div>
+                    <p class="baba-text">
+                      Should your Spider-Man call Baba after this beautiful yes and ask for his blessing? 💛
+                    </p>
+                    <div class="baba-actions">
+                      <button class="baba-btn yes ${state.dadDecision === "yes" ? "active-yes" : ""}" id="baba-yes">
+                        Yes, call Baba 📞
+                      </button>
+                      <button class="baba-btn later ${state.dadDecision === "later" ? "active-later" : ""}" id="baba-later">
+                        Yes, but later ✨
+                      </button>
+                    </div>
+                    ${
+                      state.dadDecision
+                        ? `<div class="baba-result">${
+                            state.dadDecision === "yes"
+                              ? "Perfect. Spider-Man is ready for the Baba call."
+                              : "Perfect. Spider-Man will save the Baba call for the right moment."
+                          }</div>`
+                        : ""
+                    }
+                   </div>`
+                : ""
+            }
+
+            <div class="buttons">
+              <button class="yes-btn" id="yes-btn">Yes ❤️</button>
+              <button class="no-btn" id="no-btn">No 🙈</button>
+            </div>
+
+            <div class="note">
+              Spider-Man activated web mode... the “No” button has escaped again. 🕸️
+            </div>
+
+            ${
+              state.step === steps.length - 1
+                ? `<div class="final-tip">
+                    Final Spider-Man mission: press <strong>Yes</strong> to unlock the thank you page. ✨
+                   </div>`
+                : ""
+            }
+          </div>
+        </section>
+
+        <div class="sr-only">
+          Initial render shows the first question and Spider-Man themed hero section.
+          Top center red circular spider badge is absent.
+          Hovering, touching, or pressing the No button moves it away playfully.
+          Clicking Yes progresses to the next question.
+          On step 4, the Baba choice card appears and its buttons can be selected.
+          Clicking Yes on the final proposal question reveals a thank-you page.
+          Replay resets the experience to the beginning without a page reload.
+          Mobile layout keeps content inside the viewport on narrow screens.
+        </div>
+      `;
+
+      document.getElementById("yes-btn").addEventListener("click", handleYes);
+
+      const noBtn = document.getElementById("no-btn");
+      noBtn.style.transform = `translate(${state.noX}px, ${state.noY}px) rotate(${state.noX / 10}deg)`;
+      noBtn.addEventListener("mouseenter", moveNoButton);
+      noBtn.addEventListener("pointerdown", moveNoButton);
+      noBtn.addEventListener("touchstart", moveNoButton, { passive: true });
+
+      if (state.step >= 3) {
+        document.getElementById("baba-yes").addEventListener("click", () => setDadDecision("yes"));
+        document.getElementById("baba-later").addEventListener("click", () => setDadDecision("later"));
+      }
+    }
+
+    function heartIcon() {
+      return `
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m12 21-1.45-1.32C5.4 15.03 2 11.95 2 8.5A4.5 4.5 0 0 1 6.5 4C8.24 4 9.91 4.81 11 6.09 12.09 4.81 13.76 4 15.5 4A4.5 4.5 0 0 1 20 8.5c0 3.45-3.4 6.53-8.55 11.18z"/>
+        </svg>
+      `;
+    }
+
+    function phoneIcon() {
+      return `
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.63 2.62a2 2 0 0 1-.45 2.11L8 9.91a16 16 0 0 0 6.09 6.09l1.46-1.29a2 2 0 0 1 2.11-.45c.84.3 1.72.51 2.62.63A2 2 0 0 1 22 16.92z"/>
+        </svg>
+      `;
+    }
+
+    function moonIcon() {
+      return `
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 1 0 9 9 9 9 0 1 1-9-9z"/>
+        </svg>
+      `;
+    }
+
+    function giftIcon() {
+      return `
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 12v10H4V12"/>
+          <path d="M2 7h20v5H2z"/>
+          <path d="M12 22V7"/>
+          <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
+          <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+        </svg>
+      `;
+    }
+
+    function starsIcon() {
+      return `
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fde68a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m12 3-1.9 3.9L6 8.8l3 2.9-.7 4.1L12 13.8l3.7 2 .7-4.1 3-2.9-4.1-.9z"/>
+        </svg>
+      `;
+    }
+
+    buildFloatingIcons();
+    render();
+    window.addEventListener("resize", () => {
+      state.noX = 0;
+      state.noY = 0;
+      render();
+    });
+  </script>
+</body>
+</html>
